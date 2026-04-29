@@ -1,0 +1,48 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--ink-deep);
+  color: var(--text-hi);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+/* Ambient page glows */
+body::before, body::after {
+  content: "";
+  position: fixed; pointer-events: none; z-index: 0;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+body::before {
+  width: 720px; height: 720px;
+  top: -160px; left: -180px;
+  background: radial-gradient(closest-side, rgba(58,91,255,0.55), transparent 70%);
+}
+body::after {
+  width: 900px; height: 900px;
+  bottom: -300px; right: -260px;
+  background: radial-gradient(closest-side, rgba(91,155,255,0.30), transparent 70%);
+}
+main, header, footer { position: relative; z-index: 1; }
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
